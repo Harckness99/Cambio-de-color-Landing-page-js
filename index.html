@@ -1,0 +1,87 @@
+<!doctype html>
+<!-- Indica que el documento usa HTML5 -->
+
+<html lang="es">
+  <head>
+    <title>Evento</title>
+    <!-- Título que aparece en la pestaña del navegador -->
+
+    <link rel="stylesheet" type="text/css" href="/CSS/styles.css">
+    <!-- Enlace al archivo principal de estilos -->
+  </head>
+
+  <body>
+    <!-- ===================================================== -->
+    <!-- BOTÓN DEL MENÚ -->
+    <!-- ===================================================== -->
+    <div class="menuToggle" onclick="Togglemenu();"></div>
+    <!-- 
+      Este div funciona como botón para abrir y cerrar el menú.
+      Al hacer clic ejecuta la función Togglemenu().
+    -->
+
+    <!-- ===================================================== -->
+    <!-- CONTENEDOR PRINCIPAL DE NAVEGACIÓN -->
+    <!-- ===================================================== -->
+    <div class="navigation">
+
+      <!-- =================================================== -->
+      <!-- ÁREA DE ENLACES -->
+      <!-- =================================================== -->
+      <div class="navArea">
+        <ul>
+
+          <!-- Opción 1 -->
+          <li>
+            <a href="#" onmouseover="ImgSlider('/Img/img1.jpg')">Home</a>
+          </li>
+          <!-- 
+            Al pasar el mouse sobre este enlace,
+            se ejecuta ImgSlider('/Img/img1.jpg')
+            y cambia la imagen principal.
+          -->
+
+          <!-- Opción 2 -->
+          <li>
+            <a href="#" onmouseover="ImgSlider('/Img/img2.jpg')">About</a>
+          </li>
+
+          <!-- Opción 3 -->
+          <li>
+            <a href="#" onmouseover="ImgSlider('/Img/img3.jpg')">Services</a>
+          </li>
+
+          <!-- Opción 4 -->
+          <li>
+            <a href="#" onmouseover="ImgSlider('/Img/img4.jpg')">Portfolio</a>
+          </li>
+
+          <!-- Opción 5 -->
+          <li>
+            <a href="#" onmouseover="ImgSlider('/Img/img5.jpg')">Team</a>
+          </li>
+
+          <!-- Opción 6 -->
+          <li>
+            <a href="#" onmouseover="ImgSlider('/Img/img6.jpg')">Contact</a>
+          </li>
+
+        </ul>
+      </div>
+
+      <!-- =================================================== -->
+      <!-- ÁREA DE IMAGEN -->
+      <!-- =================================================== -->
+      <div class="imgArea">
+        <img src="/Img/img1.jpg" id="slider">
+      </div>
+      <!-- 
+        Esta es la imagen principal que se va cambiando
+        cuando el usuario pasa el mouse sobre cada enlace.
+      -->
+    </div>
+
+    <!-- Archivo JavaScript principal -->
+    <script src="/index.js"></script>
+  </body>
+</html>

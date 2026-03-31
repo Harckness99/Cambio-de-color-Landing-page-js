@@ -1,0 +1,351 @@
+/* =========================================================
+   IMPORTACIÓN DE FUENTE
+   ========================================================= */
+
+/* Importa la fuente Poppins desde Google Fonts */
+@import url('https://fonts.googleapis.com/css?family=Poppins:200,300,400,500,600,700,800,900&display=swap');
+
+
+/* =========================================================
+   RESET GENERAL
+   * aplica a todos los elementos
+   ========================================================= */
+
+* {
+    /* Elimina márgenes por defecto */
+    margin: 0;
+
+    /* Elimina padding por defecto */
+    padding: 0;
+
+    /* Incluye border y padding dentro del tamaño total */
+    box-sizing: border-box;
+
+    /* Define la fuente principal */
+    font-family: 'Poppins', sans-serif;
+}
+
+
+/* =========================================================
+   CONTENEDOR PRINCIPAL DEL MENÚ
+   .navigation pertenece a:
+   <div class="navigation">
+   ========================================================= */
+
+.navigation {
+    /* Fija el menú a toda la pantalla */
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    /* Ocupa todo el ancho */
+    width: 100%;
+
+    /* Ocupa todo el alto de la ventana */
+    height: 100vh;
+
+    /* Divide el contenido en dos columnas */
+    display: flex;
+
+    /* Fondo oscuro */
+    background: #111;
+
+    /* Inicialmente oculto */
+    visibility: hidden;
+    opacity: 0;
+
+    /* Animación suave al aparecer */
+    transition: 0.2s;
+
+    /* Estado activo:
+       se agrega con JavaScript para mostrar el menú */
+    &.active {
+        visibility: visible;
+        opacity: 1;
+    }
+}
+
+
+/* =========================================================
+   ÁREA DE NAVEGACIÓN
+   .navArea pertenece a:
+   <div class="navArea">
+   ========================================================= */
+
+.navArea {
+    /* Posicionamiento relativo para pseudo-elementos */
+    position: relative;
+
+    /* Ocupa la mitad izquierda */
+    width: 50%;
+
+    /* Alto completo */
+    height: 100%;
+
+    /* Centrado del contenido */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* =========================================================
+   ELEMENTOS DE LA LISTA
+   .navArea ul li pertenece a:
+   <li>...</li>
+   ========================================================= */
+
+.navArea ul li {
+    /* Quita viñetas */
+    list-style: none;
+}
+
+
+/* Pseudo-elemento decorativo de fondo en cada opción */
+.navArea ul li:before {
+    content: '';
+
+    /* Se posiciona sobre toda la pantalla */
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    /* Ocupa todo el ancho y alto */
+    width: 100%;
+    height: 100%;
+
+    /* Color base temporal */
+    background: #f00;
+
+    /* Lo manda detrás del texto */
+    z-index: -1;
+
+    /* Inicialmente invisible */
+    opacity: 0;
+
+    /* Transición suave */
+    transition: 0.5s;
+}
+
+/* Al pasar el mouse sobre una opción,
+   aparece el fondo de color */
+.navArea ul li:hover:before {
+    opacity: 1;
+}
+
+
+/* =========================================================
+   COLOR DIFERENTE PARA CADA OPCIÓN
+   nth-child selecciona según la posición
+   ========================================================= */
+
+.navArea ul li:nth-child(1):before {
+    background: #905c49;
+}
+
+.navArea ul li:nth-child(2):before {
+    background: #ffde0f;
+}
+
+.navArea ul li:nth-child(3):before {
+    background: #d28759;
+}
+
+.navArea ul li:nth-child(4):before {
+    background: #72a785;
+}
+
+.navArea ul li:nth-child(5):before {
+    background: #01080e;
+}
+
+.navArea ul li:nth-child(6):before {
+    background: #137ac7;
+}
+
+
+/* =========================================================
+   ENLACES DEL MENÚ
+   .navArea ul li a pertenece a:
+   <a href="#">...</a>
+   ========================================================= */
+
+.navArea ul li a {
+    /* Texto grande */
+    font-size: 3em;
+
+    /* Texto grueso */
+    font-weight: 600;
+
+    /* Quita subrayado */
+    text-decoration: none;
+
+    /* Color blanco con transparencia */
+    color: rgba(255,255,255,0.5);
+}
+
+/* Al pasar el mouse, el texto se vuelve blanco sólido */
+.navArea ul li:hover a {
+    color: #fff;
+}
+
+
+/* =========================================================
+   ÁREA DE IMAGEN
+   .imgArea pertenece a:
+   <div class="imgArea">
+   ========================================================= */
+
+.imgArea {
+    /* Posicionamiento relativo */
+    position: relative;
+
+    /* Ocupa la mitad derecha */
+    width: 50%;
+
+    /* Alto completo */
+    height: 100vh;
+
+    /* Fondo negro */
+    background: #000;
+}
+
+/* Imagen principal */
+.imgArea img {
+    /* Posicionamiento absoluto para cubrir toda el área */
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    /* Ocupa todo el espacio */
+    width: 100%;
+    height: 100%;
+
+    /* Ajusta la imagen sin deformarla */
+    object-fit: cover;
+}
+
+
+/* =========================================================
+   BOTÓN DEL MENÚ
+   .menuToggle pertenece a:
+   <div class="menuToggle"></div>
+   ========================================================= */
+
+.menuToggle {
+    /* Posicionamiento absoluto */
+    position: absolute;
+    top: 40px;
+    right: 40px;
+
+    /* Tamaño del botón */
+    width: 50px;
+    height: 50px;
+
+    /* Fondo con imagen del icono menú */
+    background: #000 url(/Img/menu.png);
+
+    /* Tamaño del icono */
+    background-size: 30px;
+
+    /* Evita repetición */
+    background-repeat: no-repeat;
+
+    /* Centra el icono */
+    background-position: center;
+
+    /* Se mantiene encima del resto */
+    z-index: 10000;
+
+    /* Cursor tipo botón */
+    cursor: pointer;
+
+    /* Bordes redondeados */
+    border-radius: 8px;
+
+    /* Estado activo:
+       cambia el icono de menú por uno de cerrar */
+    &.active {
+        background: #000 url(/Img/close.png);
+        background-size: 25px;
+        background-repeat: no-repeat;
+        background-position: center;
+
+        /* Invierte colores para que se vea mejor */
+        filter: invert(1);
+    }
+}
+
+
+/* =========================================================
+   MEDIA QUERY
+   PANTALLAS PEQUEÑAS
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    .navArea {
+        /* En móvil, la navegación cubre toda la pantalla */
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        /* Asegura que quede por encima de la imagen */
+        z-index: 10;
+    }
+
+    .navArea ul {
+        /* Centra y acomoda los enlaces en columna */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+    }
+
+    /* En móvil se desactiva el fondo gigante al hacer hover */
+    .navArea ul li:hover:before {
+        opacity: 0;
+    }
+
+    .navArea ul li {
+        /* Cada opción se vuelve una caja blanca */
+        background: #fff;
+        margin: 5px 10px;
+        padding: 5px 10px;
+        border-radius: 8px;
+    }
+
+    .navArea ul li:hover {
+        /* Al pasar el mouse cambia a rosa */
+        background: #ff355a;
+        border-radius: 8px;
+    }
+
+    .navArea ul li a {
+        /* Texto negro en móvil */
+        color: #000;
+        font-size: 2em;
+        letter-spacing: 2px;
+    }
+
+    .imgArea {
+        /* La imagen ocupa todo el fondo */
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: #000;
+    }
+
+    .imgArea img {
+        /* Hace la imagen más tenue para que resalte el menú */
+        opacity: 0.8;
+    }
+}
